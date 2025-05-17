@@ -10,7 +10,7 @@ It operationalizes appellate court logic (e.g. *Manson, Iver & York v. Black*) i
 - 🧾 Statutory + constitutional service validation
 - 💬 Natural-language judgment explanation
 
-➡️ Start here: [Architecture](./Architecture) | [Demo Use Case](./Use-Case) | [Roadmap](./Roadmap)
+➡️ Start here: [Architecture](./Architecture) | [Demo Use Case](./Demo-Use-Case) | [Roadmap](./Roadmap)
 
 ## 📂 Wiki Navigation
 
