@@ -26,4 +26,4 @@ It operationalizes appellate court logic (e.g. *Manson, Iver & York v. Black*) i
 - [🧬 Legal Scenario Test Cases](./Legal-Scenario-Test-Cases)
 
 ### 🗣️ Explainability
-- [🗣️ Natural Language Explanation Generator](./Natural-Language-Explanation-Generator)
+- [🗣️ Natural Language Explanation Generator](./Natural-Language-Explanation-Generator-(NLEG))
