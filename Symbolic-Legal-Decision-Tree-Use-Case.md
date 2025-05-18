@@ -37,25 +37,8 @@ We model this using a **symbolic decision tree**, implementable in ImandraML, to
 The following symbolic decision tree encodes the logic:
 
 \`\`\`text
-                                                   ┌────────────────────────────────────┐
-                          │      timeliness: Late / Timely     │
-                          └────────────────────────────────────┘
-                                       /          \
-                            Timely                   Late
-                            /                             \
-                 ReliefGranted        ┌──────────────────────────────────────┐
-                                      │      participated_before_default?    │
-                                      └──────────────────────────────────────┘
-                                          /                      \
-                              Participated                  DidNotParticipate
-                                 /                                  \
-        ┌───────────────────────────────┐            ┌──────────────────────────────────┐
-        │  due_process_violation?       │            │ due_process_violation?          │
-        └───────────────────────────────┘            └──────────────────────────────────┘
-            /               \                              /                  \
-      Yes             No                        Yes                  No
-      │               │                         │                    │
-ReliefGranted  ReliefDenied     ReliefGranted     ReliefGranted
+![image](https://github.com/user-attachments/assets/9ac0c0fa-f893-400d-9357-5738ddef0dc2)
+
 \`\`\`
 
 ---
