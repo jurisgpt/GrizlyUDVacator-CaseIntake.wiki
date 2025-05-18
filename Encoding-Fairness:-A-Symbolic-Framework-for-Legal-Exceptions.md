@@ -371,9 +371,8 @@ By formalizing the interaction between procedural rules and constitutional requi
 3. Rappleyea v. Campbell, 8 Cal.4th 975 (1994)
 4. Peralta v. Heights Medical Center, 485 U.S. 80 (1988)
 5. California Code of Civil Procedure §§ 473(b), 473.5, 415.20
-6. Kumar, P. (2025). Computational Formalization of Legal Reasoning: An Answer Set Programming Approach to Procedural Due Process Analysis.
-7. Stiles v. Wallis, 147 Cal.App.3d 1143 (1983)
-8. McCreadie v. Arques, 248 Cal.App.2d 39 (1967)
-9. Department of Industrial Relations v. Davis Moreno Construction, Inc., 193 Cal.App.4th 560 (2011)
-10. Mechanics Bank of Richmond v. Thole, 20 Cal.App.3d 884 (1971)
-11. Plaza Hollister Ltd. Partnership v. County of San Benito, 72 Cal.App.4th 1 (1999)
+6. Stiles v. Wallis, 147 Cal.App.3d 1143 (1983)
+7. McCreadie v. Arques, 248 Cal.App.2d 39 (1967)
+8. Department of Industrial Relations v. Davis Moreno Construction, Inc., 193 Cal.App.4th 560 (2011)
+9. Mechanics Bank of Richmond v. Thole, 20 Cal.App.3d 884 (1971)
+10. Plaza Hollister Ltd. Partnership v. County of San Benito, 72 Cal.App.4th 1 (1999)
