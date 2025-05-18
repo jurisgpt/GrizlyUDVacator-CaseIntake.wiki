@@ -123,17 +123,21 @@ class CaseTimeline:
 
 ## 📊 Region Classification
 
-| Region | Condition                                                                 | Outcome        |
-|--------|---------------------------------------------------------------------------|----------------|
-| R1     | Motion within 180 days of valid service                                   | ReliefGranted  |
-| R2.1   | Late + Participated + No excuse                                           | ReliefDenied   |
-| R2.2   | No participation before default                                           | ReliefGranted  |
-| R2.3   | Due process violation detected                                            | ReliefGranted  |
-| R2.4   | Bad legal advice caused late filing                                       | ReliefGranted  |
-| R3.1   | >2 years, but DP + bad advice (*Manson*)                                  | ReliefGranted  |
-| R3.2   | >2 years, no due process or legal excuse                                  | ReliefDenied   |
-| R4.1   | Hearing scheduled <5 or >7 court days post motion (CCP §1170(b)(1))       | ReliefGranted* |
+# Default and Relief Guidelines
 
+| **Region** | **Condition** | **Outcome** |
+|------------|---------------|-------------|
+| R0.1 | Answer filed late under CCP §1167 (post-AB2347 10 court-day rule) | Default Entered; motion required |
+| R0.2 | No Answer filed; 10-day period expired | Default Entered |
+| R0.3 | No Answer + questionable/defective service | Relief Possible (Peralta) |
+| R1 | Motion within 180 days of valid service | Relief Granted |
+| R2.1 | Late + Participated + No excuse | Relief Denied |
+| R2.2 | No participation before default | Relief Granted |
+| R2.3 | Due process violation detected | Relief Granted |
+| R2.4 | Bad legal advice caused late filing | Relief Granted |
+| R3.1 | >2 years, but DP + bad advice (*Manson*) | Relief Granted |
+| R3.2 | >2 years, no due process or legal excuse | Relief Denied |
+| R4.1 | Hearing scheduled <5 or >7 court days post motion (CCP §1170(b)(1)) | Relief Granted* |
 ---
 
 ## ⚖️ Due Process and Equity Logic
