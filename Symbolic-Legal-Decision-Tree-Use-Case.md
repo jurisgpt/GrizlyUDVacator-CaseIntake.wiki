@@ -65,6 +65,7 @@ The following symbolic decision tree encodes the logic:
 
 ## 🔍 Formal Symbolic Function (ImandraML)
 
+```
 \`\`\`ocaml
 type relief_outcome =
   | ReliefGranted
@@ -91,7 +92,7 @@ let decide_relief (t : timeliness) (p : participation) (dp : due_process_status)
     | _, DueProcessViolated -> ReliefGranted
     | _, _ -> ReliefGranted
 \`\`\`
-
+```
 ---
 
 ## ✅ Verifiable Theorems
