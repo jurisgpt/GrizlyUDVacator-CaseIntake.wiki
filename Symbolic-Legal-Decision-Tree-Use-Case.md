@@ -37,7 +37,7 @@ We model this using a **symbolic decision tree**, implementable in ImandraML, to
 The following symbolic decision tree encodes the logic:
 
 \`\`\`text
-                          ┌────────────────────────────────────┐
+                                                   ┌────────────────────────────────────┐
                           │      timeliness: Late / Timely     │
                           └────────────────────────────────────┘
                                        /          \
