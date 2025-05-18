@@ -366,13 +366,16 @@ By formalizing the interaction between procedural rules and constitutional requi
 
 ## References
 
+References
+
 1. Manson, Iver & York v. Black, 176 Cal. App. 4th 36 (2009)
-2. POLITSCH v. METROPLAZA PARTNERS, LLC, Cal: Court of Appeal, 2nd Appellate Dist., 8th Div. (2025)
-3. Rappleyea v. Campbell, 8 Cal.4th 975 (1994)
-4. Peralta v. Heights Medical Center, 485 U.S. 80 (1988)
-5. California Code of Civil Procedure §§ 473(b), 473.5, 415.20
-6. Stiles v. Wallis, 147 Cal.App.3d 1143 (1983)
-7. McCreadie v. Arques, 248 Cal.App.2d 39 (1967)
-8. Department of Industrial Relations v. Davis Moreno Construction, Inc., 193 Cal.App.4th 560 (2011)
-9. Mechanics Bank of Richmond v. Thole, 20 Cal.App.3d 884 (1971)
-10. Plaza Hollister Ltd. Partnership v. County of San Benito, 72 Cal.App.4th 1 (1999)
+2. Rappleyea v. Campbell, 8 Cal.4th 975, 35 Cal.Rptr.2d 669, 884 P.2d 126 (1994)
+3. Peralta v. Heights Medical Center, 485 U.S. 80, 108 S.Ct. 896, 99 L.Ed.2d 75 (1988)
+4. Hudson v. Foster, 68 Cal.App.5th 640, 283 Cal.Rptr.3d 347 (2021)
+5. Anastos v. Lee, 118 Cal.App.4th 1314, 13 Cal.Rptr.3d 716 (2004)
+6. Trackman v. Kenney, 187 Cal.App.4th 175, 114 Cal.Rptr.3d 619 (2010)
+7. Stiles v. Wallis, 147 Cal.App.3d 1143, 195 Cal.Rptr. 377 (1983)
+8. McCreadie v. Arques, 248 Cal.App.2d 39, 56 Cal.Rptr. 188 (1967)
+9. Department of Industrial Relations v. Davis Moreno Construction, Inc., 193 Cal.App.4th 560, 123 Cal.Rptr.3d 256 (2011)
+10. Sakaguchi v. Sakaguchi, 173 Cal.App.4th 852, 92 Cal.Rptr.3d 717 (2009)
+11. California Code of Civil Procedure §§ 473(b), 473.5, 415.20, 1167
