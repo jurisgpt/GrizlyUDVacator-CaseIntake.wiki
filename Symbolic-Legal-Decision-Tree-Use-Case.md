@@ -10,7 +10,7 @@
 
 ## 🧭 Overview
 
-This article formalizes the legal decision process governing **motions to set aside default judgments** under California Code of Civil Procedure **§473.5**, blending:
+This article demonstrates formalization of   legal decision process governing **motions to set aside default judgments** under California Code of Civil Procedure **§473.5**, blending:
 
 - **Statutory deadlines** (180-day rule)
 - **Procedural participation**
