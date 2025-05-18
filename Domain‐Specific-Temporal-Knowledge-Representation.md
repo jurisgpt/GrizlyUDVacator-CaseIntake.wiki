@@ -33,10 +33,26 @@ This system models not just dates, but the *logical structure of time as law*. U
 
 ```python
 @dataclass
+class ServiceOfProcessDetails:
+    date: Union[date, Unknown]
+    method: ServiceMethod
+    mailing_date: Optional[date] = None
+    mailing_completed: Optional[bool] = None
+    declaration_of_due_diligence: Optional[bool] = None
+    actual_notice_date: Optional[Union[date, Unknown]] = None
+    tenant_denies_receipt: bool = False
+    deemed_defective: bool = False
+    questionable: bool = False  # Computed based on above
+```
+
+This allows symbolic and procedural systems to reason with due process defects and evidentiary challenges to service of process in a way that aligns with *Peralta v. Heights Medical Center* and **CCP §415.20(b)**.
+
+```python
+@dataclass
 class LegalTimelineEvent:
     event_type: EventType
     label: str
-    date: date
+    date: Union[date, Unknown]
     source: Optional[str] = None
     method: Optional[ServiceMethod] = None
     evaluation_mode: EvaluationMode = EvaluationMode.CALENDAR_DAYS
@@ -44,46 +60,21 @@ class LegalTimelineEvent:
     court_days_offset: int = 0
     valid: bool = True
     defective: bool = False
+    service_details: Optional[ServiceOfProcessDetails] = None
 ```
 
-### Controlled Enums
+---
+
+## 🧠 Service Evaluation Logic
 
 ```python
-class EventType(Enum):
-    THREE_DAY_NOTICE = "3_day_notice"
-    NOTICE_EXPIRATION = "notice_expiration"
-    UD_COMPLAINT_FILED = "ud_filed"
-    SERVICE_OF_PROCESS = "service_of_process"
-    MAILING_COMPLETED = "mailing_completed"
-    ANSWER_DUE = "answer_due"
-    ANSWER_FILED = "answer_filed"
-    DEFAULT_JUDGMENT = "default_judgment"
-    JUDGMENT_SIGNED = "judgment_signed"
-    JUDGMENT_ENTERED_BY_CLERK = "judgment_entered_by_clerk"
-    JUDGMENT_AMENDED = "judgment_amended"
-    TENANT_DISCOVERED_JUDGMENT = "tenant_discovered_judgment"
-    ACTUAL_NOTICE_OF_CASE = "actual_notice_of_case"
-    LEGAL_ADVICE_RECEIVED = "legal_advice_received"
-    MOTION_TO_SET_ASIDE_FILED = "motion_to_set_aside_filed"
-    MOTION_TO_STRIKE_FILED = "motion_to_strike_filed"
-    HEARING_SCHEDULED = "hearing_scheduled"
-    HEARING_HELD = "hearing_held"
-    PARTICIPATION_EVENT = "participated_before_default"
-
-class ServiceMethod(Enum):
-    PERSONAL = "personal"
-    SUBSTITUTED = "substituted"
-    POSTED_AND_MAILED = "posted_and_mailed"
-    ACP = "address_confidentiality_program"
-    UNKNOWN = "unknown"
-
-class EvaluationMode(Enum):
-    CALENDAR_DAYS = "calendar_days"
-    COURT_DAYS = "court_days"
-
-class MotionBasis(Enum):
-    CCP_473B = "473b"
-    CCP_473_5 = "473.5"
+def is_service_questionable(svc: ServiceOfProcessDetails) -> bool:
+    if svc.method in [ServiceMethod.SUBSTITUTED, ServiceMethod.POSTED_AND_MAILED]:
+        if not svc.mailing_completed or not svc.declaration_of_due_diligence:
+            return True
+    if svc.tenant_denies_receipt and not svc.actual_notice_date:
+        return True
+    return False
 ```
 
 ---
@@ -103,8 +94,6 @@ def court_days_between(start: date, end: date, court_calendar: set) -> int:
             count += 1
     return count
 ```
-
-Special flags like `court_days_offset` allow correct implementation of CCP §415.20(b) and AB-2347.
 
 ---
 
@@ -171,13 +160,6 @@ TestCase(
 )
 ```
 
-Covers:
-- Statutory deadlines
-- Equitable exceptions
-- Procedural errors
-- Identity mismatch
-- Inferred vs. recorded participation
-
 ---
 
 ## 🚀 Applications
@@ -192,5 +174,6 @@ Covers:
 
 ## ✅ Conclusion
 
-This system transforms legal timelines  into symbolic, computable representations of procedural logic. It aligns court deadlines, statutes, case law, and due process principles into a coherent engine for relief classification, error detection, and equitable override.
-It enables law to be reasoned keeping temporal context.
+This system transforms legal timelines into symbolic, computable representations of procedural logic. It aligns court deadlines, statutes, case law, and due process principles into a coherent engine for relief classification, error detection, and equitable override.
+
+It enables domain specific temporal knowledge be reduced to symbols for computations including reasoning.  
