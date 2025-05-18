@@ -37,7 +37,7 @@ We model this using a **symbolic decision tree**, implementable in ImandraML, to
 The following symbolic decision tree encodes the logic:
 
 \`\`\`
-![image](https://github.com/user-attachments/assets/d150560d-ab6a-4489-a5c6-697be870b75f)
+![image](https://github.com/user-attachments/assets/fe661673-01ed-4dea-ab7a-3d4e703d5c9f)
 
 \`\`\`
 
