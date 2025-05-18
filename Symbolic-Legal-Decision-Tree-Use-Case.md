@@ -143,7 +143,17 @@ verify (fun (p:participation) (dp:due_process_status) ->
 - *Manson v. Black*, 176 Cal.App.4th 36 (2009)  
 - *Peralta v. Heights Med. Ctr.*, 485 U.S. 80 (1988)  
 - *Anastos v. Lee*, 118 Cal.App.4th 1314 (2004)  
-- Kumar, P. (2025). *Computational Formalization of Legal Reasoning: ASP Approach...*  
+
+## ⚖️ Supporting Case Law
+
+- 🏛 Peralta v. Heights Medical Center (485 U.S. 80, 1988)
+	•	If there is no valid notice or service, due process is violated — clock may be tolled or disregarded.
+
+- 🏛 Anastos v. Lee (118 Cal.App.4th 1314)
+	•	Reinforces that service triggers the 180-day clock.
+
+- 🏛 Trackman v. Kenney (187 Cal.App.4th 175)
+	•	Emphasizes: default entry date is fallback only if no notice is given.
 
 ---
 
