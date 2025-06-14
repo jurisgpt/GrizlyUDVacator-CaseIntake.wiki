@@ -16,3 +16,16 @@ Our choice of Vector DB for this law RAG is...
 # Graph DB
 - Neo4J
 
+# Workflow Tools
+- https://dify.ai/ 
+- Langflow 
+
+# Architecture 
+
+Mongo DB
+ |
+RAG -- Agentic Workflow ---
+ | 
+Graph DB
+
+
