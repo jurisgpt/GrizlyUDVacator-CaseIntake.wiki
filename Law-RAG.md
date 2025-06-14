@@ -28,4 +28,5 @@ RAG -- Agentic Workflow ---
  | 
 Graph DB
 
-
+# Dependencies
+https://github.com/pydantic/pydantic-ai 
