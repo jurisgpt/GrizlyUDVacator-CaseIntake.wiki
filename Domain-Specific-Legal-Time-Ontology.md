@@ -53,7 +53,7 @@ The ontology is authored in **OWL2**, grounded in **Description Logic**, and is 
                            owl:onProperty :extendedBy ;
                            owl:allValuesFrom :CourtHoliday ])
 ].
-
+```
 ---
 
 ## 🔄 Integration with GrizlyUDVacator
