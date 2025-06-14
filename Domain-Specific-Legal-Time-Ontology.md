@@ -85,6 +85,19 @@ This ontology serves as the **temporal reasoning backbone** of the [GrizlyUDVaca
 | `Interval`         | Time span with duration                                           | 3-day notice period                                           |
 
 ---
+###  SHACL Validation Layer
+- [ Draft 1–2 legal validation use cases: e.g., deadlines missing duration, or trigger dates not being Temporal_Occurrence instances.] 
+
+How would we validate 
+
+```ex:DeadlineShape a sh:NodeShape ;
+    sh:targetClass ex:Deadline ;
+    sh:property [
+        sh:path ex:hasDuration ;
+        sh:minCount 1 ;
+        sh:datatype xsd:duration ;
+    ] .
+```
 
 ## 📊 Ontology Coverage Matrix
 ### 1. Core Relations
