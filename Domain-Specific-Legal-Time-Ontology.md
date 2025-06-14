@@ -38,6 +38,20 @@ The ontology is authored in **OWL2**, grounded in **Description Logic**, and is 
             owl:hasValue true
         ] .
 
+2. **Tolling Rule**  
+- Models CCP §1167 extensions when deadlines fall on holidays
+:CourtHoliday owl:equivalentClass [
+     a owl:Class ;
+     owl:unionOf (:JudicialHoliday :EmergencyClosure)
+].
+
+:Deadline owl:equivalentClass [
+     a owl:Class ;
+     owl:intersectionOf (:OriginalDeadline 
+                         [ a owl:Restriction ;
+                           owl:onProperty :extendedBy ;
+                           owl:allValuesFrom :CourtHoliday ])
+].
 
 ---
 
