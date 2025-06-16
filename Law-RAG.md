@@ -11,7 +11,7 @@ There are several choices of vector DB available such as...
 
 Our choice of Vector DB for this law RAG is... 
 
-# RAG Approach - Implementation Guide
+# RAG Approach 
 
 ## 1. RAG using Vector DB
 
