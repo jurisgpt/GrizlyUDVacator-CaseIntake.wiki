@@ -20,13 +20,51 @@ Our choice of Vector DB for this law RAG is...
 - https://dify.ai/ 
 - Langflow 
 
-# Architecture 
+# Graphiti Legal RAG - Implementation Guide
 
-Mongo DB
- |
-RAG -- Agentic Workflow ---
- | 
-Graph DB
+## What are Episodes?
+
+Episodes are individual data ingestion events where each legal document becomes one episode in Graphiti.
+
+### Components
+
+**Nodes:** Legal entities extracted from episodes (CCP 473(b), Manson case, tenant, 180 days, reasonable neglect)
+
+**Edges:** Relationships between entities (Manson case interprets CCP 473(b), Due Process requires proper notice)
+
+**Creation:** Episodes are processed by LLM to automatically extract entities (nodes) and identify relationships (edges) that form the knowledge graph.
+
+## Upload Process
+
+### 1. Put text data → Episodes
+- **Example:** CCP Section 473(b) full statute text becomes Episode 1
+- Each legal document becomes one episode in Graphiti
+
+### 2. Auto-extract entities & relationships
+- **Entities:** CCP 473(b), Manson case, tenant, landlord, 180 days, reasonable neglect, due process violation
+- **Relationships:** Manson case interprets CCP 473(b), Due Process requires proper notice, improper service leads to relief
+
+### 3. Store in Graphiti knowledge graph
+- Legal authorities become connected nodes
+- Citations and interpretations become edges
+- Flowchart decision logic preserved as graph pathways
+
+## RAG Process
+
+### 1. User asks question
+- "Can tenant get relief after 2 years?"
+- "What if tenant wasn't properly served?"
+- "When does Manson override apply?"
+
+### 2. Search the connected graph
+- Finds relevant nodes and edges
+- Retrieved episodes are passed to LLM for reasoning
+
+### 3. Return complete legal reasoning
+- Direct answer with supporting authorities
+- Full citation chain from Constitution → Statute → Case law
+- Procedural requirements and deadlines from flowchart logic
+
 
 # Dependencies
 https://github.com/pydantic/pydantic-ai 
