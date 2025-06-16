@@ -192,6 +192,27 @@ flowchart LR
 
 # Which agentic framework to use and why? 
 
+The framework we will use is : Pydantic AI
+
+Key Benefits for Legal RAG System
+
+1. Controlled Input/Output Structure
+
+ - Define agents with structured Pydantic models and classes
+ - Ensure consistent legal query formats and response schemas
+ - Type validation for legal document metadata (jurisdiction, rule numbers, dates)
+ - Structured output for citations, confidence scores, and legal reasoning
+
+2. Tool Integration Architecture
+
+ - Add tools to agents seamlessly
+ - Define Vector DB RAG as one tool
+ - Define Graphiti RAG as another tool
+ - Easy orchestration between different RAG approaches
+  
+https://github.com/pydantic/pydantic-ai 
+https://ai.pydantic.dev/
+
 # What if we store our data in a MongoDB as well in addition to vector DB ? 
 
 # Graph DB
