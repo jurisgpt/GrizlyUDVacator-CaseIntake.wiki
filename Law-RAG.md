@@ -161,6 +161,7 @@ flowchart TB
 
 
 ## 3. Hybrid Approach
+      Combines both the approaches sending the inputs to both vector db and Graphiti.
 
 ```mermaid
 flowchart LR
@@ -169,7 +170,7 @@ flowchart LR
     A --> B[Vector DB RAG]
     A --> C[Graphiti RAG]
     
-    B --> D[Vector Response<br/>• Semantic similarity based<br/>• Chunk-level context<br/>• Metadata filtering]
+    B --> D[Vector Response<br/>• Semantic similarity based<br/>• Chunk-level context
     
     C --> E[Graph Response<br/>• Relationship-based<br/>• Entity connections<br/>• Knowledge graph reasoning]
     
