@@ -162,7 +162,31 @@ flowchart TB
 
 ## 3. Hybrid Approach
 
-*Content to be added*
+```mermaid
+flowchart LR
+    subgraph UL [" DOCUMENT UPLOAD LAYER "]
+        A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Text Chunks] --> C[Embedded chunks] --> D[Vector Store<br/>+ Metadata<br/>• Rule numbers<br/>• Document type<br/>• Jurisdiction<br/>• Authority level]
+    end
+    
+    subgraph RL [" RAG LAYER "]
+        E[User Query] --> F[Embedded Query] --> G[Similar chunks] --> H[System Prompt + Context] --> I[LLM Response]
+    end
+    
+    F -.-> D
+    D -.-> G
+    
+    style UL fill:#e3f2fd,color:#000000
+    style RL fill:#f3e5f5,color:#000000
+    style A fill:#bbdefb,color:#000000
+    style B fill:#bbdefb,color:#000000
+    style C fill:#bbdefb,color:#000000
+    style D fill:#90caf9,color:#000000
+    style E fill:#e1bee7,color:#000000
+    style F fill:#e1bee7,color:#000000
+    style G fill:#e1bee7,color:#000000
+    style H fill:#e1bee7,color:#000000
+    style I fill:#ce93d8,color:#000000
+```
 
 # What if we store our data in a MongoDB as well in addition to vector DB ? 
 
