@@ -61,14 +61,23 @@ Our choice of Vector DB for this law RAG is...
 - Procedural requirements and deadlines from flowchart logic
 
 ```mermaid
-flowchart LR
-    A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
-    B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
+flowchart TB
+    subgraph UL [" UPLOAD LAYER "]
+        direction LR
+        A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
+        B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
+    end
     
-    C --> D[User Asks Question<br/>• Can tenant get relief after 2 years?<br/>• What if tenant wasn't properly served?<br/>• When does Manson override apply?]
-    D --> E[Identify Relevant Nodes & Edges<br/>• Search knowledge graph<br/>• Find relevant entities & relationships]
-    E --> F[Pass to LLM for Reasoning & Final Answer<br/>• Retrieves context<br/>• Applies legal reasoning<br/>• Returns complete answer with citations]
+    subgraph RL [" RAG LAYER "]
+        direction LR
+        D[User Asks Question<br/>• Can tenant get relief after 2 years?<br/>• What if tenant wasn't properly served?<br/>• When does Manson override apply?] --> E[Identify Relevant Nodes & Edges<br/>• Search knowledge graph<br/>• Find relevant entities & relationships]
+        E --> F[Pass to LLM for Reasoning & Final Answer<br/>• Retrieves context<br/>• Applies legal reasoning<br/>• Returns complete answer with citations]
+    end
     
+    UL --> RL
+    
+    style UL fill:#e1f5fe,color:#000000
+    style RL fill:#f3e5f5,color:#000000
     style A fill:#bbdefb,color:#000000
     style B fill:#bbdefb,color:#000000
     style C fill:#bbdefb,color:#000000
