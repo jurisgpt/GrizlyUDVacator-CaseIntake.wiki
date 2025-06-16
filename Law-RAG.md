@@ -60,6 +60,41 @@ Our choice of Vector DB for this law RAG is...
 - Full citation chain from Constitution → Statute → Case law
 - Procedural requirements and deadlines from flowchart logic
 
+┌─────────────────────────────────────────────────────────────────┐
+│                          UPLOAD LAYER                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Raw Text    →    Convert to    →    Nodes, Entities,          │
+│              │     Episodes     │     Relationships             │
+│              │                  │                               │
+│  • Legal     │  • Process with  │  • Entities extracted        │
+│    Documents │    LLM          │  • Relationships identified   │
+│  • Statutes  │  • Extract       │  • Stored in Neo4j           │
+│  • Case Law  │    semantic      │    knowledge graph           │
+│              │    information   │                               │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+                                 │
+                                 ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                           RAG LAYER                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  User Asks    →    Identify     →    Pass to LLM              │
+│  Question     │    Relevant     │    for Reasoning             │
+│               │    Nodes &      │    & Final Answer            │
+│               │    Edges        │                              │
+│  • "Can       │                 │  • Retrieves context         │
+│    tenant     │  • Search       │  • Applies legal reasoning   │
+│    get        │    knowledge    │  • Returns complete answer   │
+│    relief?"   │    graph        │    with citations            │
+│               │  • Find         │                              │
+│               │    relevant     │                              │
+│               │    entities &   │                              │
+│               │    relationships│                              │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
 ## 3. Hybrid Approach
 
 *Content to be added*
