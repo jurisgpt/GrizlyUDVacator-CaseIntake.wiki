@@ -65,7 +65,7 @@ Our choice of Vector DB for this law RAG is...
 
 ```mermaid
 flowchart LR
-    subgraph UL [" DOCUMENT UPLOAD LAYER "]
+    subgraph UL [" UPLOAD LAYER "]
         A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Text Chunks] --> C[Embedded chunks] --> D[Vector Store<br/>+ Metadata<br/>• Rule numbers<br/>• Document type<br/>• Jurisdiction<br/>• Authority level]
     end
     
