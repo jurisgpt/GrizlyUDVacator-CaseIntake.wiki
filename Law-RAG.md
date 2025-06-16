@@ -1,7 +1,7 @@
 ## Working page to design a simple, light weight RAG
 
 # What is the data set ? 
-- California laws and case laws related to vacating default judgement ( UD) and some actual cases for reference- 
+California laws and case laws related to vacating default judgement ( UD) and some actual cases for reference- 
    
    Manson, Iver & York v. Black (2009)  -> https://caselaw.findlaw.com/court/ca-court-of-appeal/1058737.html
 
@@ -161,7 +161,9 @@ flowchart TB
 
 
 ## 3. Hybrid Approach
-      Combines both the approaches sending the inputs to both vector db and Graphiti.
+Combines both the approaches sending the inputs to both vector db and Graphiti.
+
+*Important Note: This approach should only be considered if satisfactory results are not obtained from either individual approach
 
 ```mermaid
 flowchart LR
