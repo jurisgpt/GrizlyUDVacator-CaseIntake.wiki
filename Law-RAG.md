@@ -67,9 +67,9 @@ Our choice of Vector DB for this law RAG is...
 flowchart TB
     subgraph UL [" DOCUMENT UPLOAD LAYER "]
         direction LR
-        A[Documents] -->|1. Text extraction and chunking| B[Text Chunks]
-        B -->|2. Embedding model<br/>Conversion to numerical embeddings| C[Embedded chunks]
-        C -->|3. Storing embedded chunks<br/>along with metadata| D[Vector Store]
+        A[Documents] --> B[Text Chunks]
+        B --> C[Embedded chunks]
+        C -->D[Vector Store]
     end
     
     subgraph RL [" RAG LAYER "]
