@@ -64,20 +64,27 @@ Our choice of Vector DB for this law RAG is...
 - May include confidence scores and chunk relevance rankings
 
 ```mermaid
+# RAG Approach - Implementation Guide
+
+## 1. RAG using Vector DB
+
+### Architecture Overview
+
+```mermaid
 flowchart TB
-    subgraph UL ["UPLOAD LAYER "]
+    subgraph UL [" DOCUMENT UPLOAD LAYER "]
         direction LR
         A[Documents] --> B[Text Chunks]
         B --> C[Embedded chunks]
-        C -->D[Vector Store]
+        C --> D[Vector Store]
     end
     
     subgraph RL [" RAG LAYER "]
         direction LR
         E[User Query] --> F[Embedded Query]
-        F -->|| D
+        F --> D
         D --> G[Similar chunks]
-        G -->H[System Prompt + Context]
+        G --> H[System Prompt + Context]
         H --> I[LLM Response]
     end
     
@@ -94,6 +101,120 @@ flowchart TB
     style G fill:#e1bee7,color:#000000
     style H fill:#e1bee7,color:#000000
     style I fill:#ce93d8,color:#000000
+```
+
+### Upload Process
+
+#### 1. Chunk text data → Document segments
+- **Example:** CCP Section 473(b) split into 3 chunks: definitions, procedural requirements, and time limits
+- Each legal document divided into logical sections or paragraphs
+- Chunk size optimized for context (typically 500-1000 tokens)
+
+#### 2. Embed chunks & add metadata
+- **Embeddings:** Convert text chunks to vector representations using embedding models (OpenAI, Sentence-BERT)
+- **Metadata:** Add rule numbers, document type, jurisdiction, dates, legal authority level
+- **Example metadata:** `{"rule": "CCP 473(b)", "type": "statute", "jurisdiction": "California", "authority": "high"}`
+
+#### 3. Store in vector database
+- Chunks stored with embeddings in vector DB (Pinecone, Weaviate, Chroma)
+- Metadata enables filtering and relevance scoring
+- Semantic similarity search capabilities enabled
+
+### RAG Process
+
+#### 1. User asks question
+- "Can tenant get relief after 2 years?"
+- "What if tenant wasn't properly served?"
+- "When does Manson override apply?"
+
+#### 2. Search vector database for relevant chunks
+- Query converted to embedding for semantic similarity search
+- Top-k most relevant chunks retrieved based on cosine similarity
+- Metadata filtering applied (e.g., only retrieve statute chunks)
+- Retrieved chunks provide context for the question
+
+#### 3. Pass chunks to LLM for reasoning and answer
+- Relevant chunks combined with user question in prompt
+- LLM analyzes legal context and applies reasoning
+- Returns complete answer with citations to source documents
+- May include confidence scores and chunk relevance rankings
+
+## 2. Graphiti RAG
+
+### What are Episodes?
+
+Episodes are individual data ingestion events where each legal document becomes one episode in Graphiti.
+
+#### Components
+
+**Nodes:** Legal entities extracted from episodes (CCP 473(b), Manson case, tenant, 180 days, reasonable neglect)
+
+**Edges:** Relationships between entities (Manson case interprets CCP 473(b), Due Process requires proper notice)
+
+**Creation:** Episodes are processed by LLM to automatically extract entities (nodes) and identify relationships (edges) that form the knowledge graph.
+
+### Architecture Overview
+
+```mermaid
+flowchart TB
+    subgraph UL [" UPLOAD LAYER "]
+        direction LR
+        A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
+        B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
+    end
+    
+    subgraph RL [" RAG LAYER "]
+        direction LR
+        D[User Asks Question<br/>• Can tenant get relief after 2 years?<br/>• What if tenant wasn't properly served?<br/>• When does Manson override apply?] --> E[Identify Relevant Nodes & Edges<br/>• Search knowledge graph<br/>• Find relevant entities & relationships]
+        E --> F[Pass to LLM for Reasoning & Final Answer<br/>• Retrieves context<br/>• Applies legal reasoning<br/>• Returns complete answer with citations]
+    end
+    
+    UL --> RL
+    
+    style UL fill:#e1f5fe,color:#000000
+    style RL fill:#f3e5f5,color:#000000
+    style A fill:#bbdefb,color:#000000
+    style B fill:#bbdefb,color:#000000
+    style C fill:#bbdefb,color:#000000
+    style D fill:#e1bee7,color:#000000
+    style E fill:#e1bee7,color:#000000
+    style F fill:#e1bee7,color:#000000
+```
+
+### Upload Process
+
+#### 1. Put text data → Episodes
+- **Example:** CCP Section 473(b) full statute text becomes Episode 1
+- Each legal document becomes one episode in Graphiti
+
+#### 2. Auto-extract entities & relationships
+- **Entities:** CCP 473(b), Manson case, tenant, landlord, 180 days, reasonable neglect, due process violation
+- **Relationships:** Manson case interprets CCP 473(b), Due Process requires proper notice, improper service leads to relief
+
+#### 3. Store in Graphiti knowledge graph
+- Legal authorities become connected nodes
+- Citations and interpretations become edges
+- Flowchart decision logic preserved as graph pathways
+
+### RAG Process
+
+#### 1. User asks question
+- "Can tenant get relief after 2 years?"
+- "What if tenant wasn't properly served?"
+- "When does Manson override apply?"
+
+#### 2. Search the connected graph
+- Finds relevant nodes and edges
+- Retrieved episodes are passed to LLM for reasoning
+
+#### 3. Return complete legal reasoning
+- Direct answer with supporting authorities
+- Full citation chain from Constitution → Statute → Case law
+- Procedural requirements and deadlines from flowchart logic
+
+## 3. Hybrid Approach
+
+*Content to be added*
 ```
 
 ## 2. Graphiti RAG
