@@ -17,13 +17,23 @@ California laws and case laws related to vacating default judgement ( UD) and so
 
    Due process clause – U.S. Const. Amend. XIV -> https://constitution.congress.gov/browse/essay/amdt14-S1-3/ALDE_00013743/
 
-# What is the choice of vector DB ? 
+# What is the choice of vector DB, knowledge graph? 
 
-There are several choices of vector DB available such as...
-- Chroma DB v
-- Embedding 
+Vector DB -
+   1) Chroma DB -> Good for POCs but slower and not typically suitable for large-scale production due to being primarily self-managed and less  
+                   performant under heavy load.
 
-Our choice of Vector DB for this law RAG is... 
+   2) Astra DB -> Managed service, scalable but comes at a pricing, slower than Qdrant for pure vector search but better for enterprise-grade 
+                  applications needing unified data (vectors + other data types).
+
+   3) Qdrant -> Fastest among the three, scalable, suitable for specific use cases requiring high-speed similarity search, and available as 
+                both a managed service and open-source for self-hosting. 
+
+Knowledge graph -
+   1) Graphiti -> Uses Neo4j underneath.
+
+
+# RAG Approach
 
 ## 1. RAG using Vector DB
 
