@@ -170,7 +170,7 @@ flowchart LR
     A --> B[Vector DB RAG]
     A --> C[Graphiti RAG]
     
-    B --> D[Vector Response<br/>• Semantic similarity based<br/>• Chunk-level context
+    B --> D[Vector Response<br/>• Semantic similarity based<br/>• Chunk-level context]
     
     C --> E[Graph Response<br/>• Relationship-based<br/>• Entity connections<br/>• Knowledge graph reasoning]
     
