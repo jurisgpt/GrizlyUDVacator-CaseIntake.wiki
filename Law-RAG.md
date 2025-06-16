@@ -61,7 +61,7 @@ Our choice of Vector DB for this law RAG is...
 - Procedural requirements and deadlines from flowchart logic
 
 ```mermaid
-graph TD
+graph LR
     A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
     B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
     
@@ -80,14 +80,15 @@ graph TD
         F
     end
     
-    style UL fill:#e1f5fe
-    style RL fill:#f3e5f5
-    style A fill:#bbdefb
-    style B fill:#bbdefb
-    style C fill:#bbdefb
-    style D fill:#e1bee7
-    style E fill:#e1bee7
-    style F fill:#e1bee7
+    style UL fill:#e1f5fe,color:#000000
+    style RL fill:#f3e5f5,color:#000000
+    style A fill:#bbdefb,color:#000000
+    style B fill:#bbdefb,color:#000000
+    style C fill:#bbdefb,color:#000000
+    style D fill:#e1bee7,color:#000000
+    style E fill:#e1bee7,color:#000000
+    style F fill:#e1bee7,color:#000000
+
 ```
 
 
