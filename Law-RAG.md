@@ -163,29 +163,28 @@ flowchart TB
 ## 3. Hybrid Approach
 
 ```mermaid
-flowchart LR
-    subgraph UL [" DOCUMENT UPLOAD LAYER "]
-        A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Text Chunks] --> C[Embedded chunks] --> D[Vector Store<br/>+ Metadata<br/>• Rule numbers<br/>• Document type<br/>• Jurisdiction<br/>• Authority level]
-    end
+flowchart TB
+    A[User Question<br/>• Can tenant get relief after 2 years?<br/>• What if tenant wasn't properly served?<br/>• When does Manson override apply?] 
     
-    subgraph RL [" RAG LAYER "]
-        E[User Query] --> F[Embedded Query] --> G[Similar chunks] --> H[System Prompt + Context] --> I[LLM Response]
-    end
+    A --> B[Vector DB RAG]
+    A --> C[Graphiti RAG]
     
-    F -.-> D
-    D -.-> G
+    B --> D[Vector Response<br/>• Semantic similarity based<br/>• Chunk-level context<br/>• Metadata filtering]
     
-    style UL fill:#e3f2fd,color:#000000
-    style RL fill:#f3e5f5,color:#000000
-    style A fill:#bbdefb,color:#000000
-    style B fill:#bbdefb,color:#000000
-    style C fill:#bbdefb,color:#000000
-    style D fill:#90caf9,color:#000000
+    C --> E[Graph Response<br/>• Relationship-based<br/>• Entity connections<br/>• Knowledge graph reasoning]
+    
+    D --> F[Response Combiner/Ranker<br/>• Combine both responses<br/>• Rank by confidence/relevance<br/>• Select best answer<br/>• Merge complementary info]
+    E --> F
+    
+    F --> G[Final Hybrid Answer<br/>• Best of both approaches<br/>• Comprehensive legal reasoning<br/>• Enhanced accuracy]
+    
+    style A fill:#fff3e0,color:#000000
+    style B fill:#e3f2fd,color:#000000
+    style C fill:#f3e5f5,color:#000000
+    style D fill:#bbdefb,color:#000000
     style E fill:#e1bee7,color:#000000
-    style F fill:#e1bee7,color:#000000
-    style G fill:#e1bee7,color:#000000
-    style H fill:#e1bee7,color:#000000
-    style I fill:#ce93d8,color:#000000
+    style F fill:#e8f5e8,color:#000000
+    style G fill:#fff9c4,color:#000000
 ```
 
 # What if we store our data in a MongoDB as well in addition to vector DB ? 
