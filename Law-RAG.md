@@ -73,16 +73,15 @@ flowchart TB
     end
     
     subgraph RL [" RAG LAYER "]
-        direction TB
-        E[User] -->|Query| F[Embedding model<br/>Embedded Query]
-        F -->|Finding similar chunks<br/>based on embeddings| D
-        D -->|3. Retrieve Similar chunks| G[Similar chunks]
-        G -->|4. Combine with<br/>system prompt| H[System Prompt<br/>Instructions on<br/>how to answer]
-        H -->|6. System Prompt +<br/>Similar chunks Relevant context<br/>+ Query| I[LLM]
-        I -->|7. Ideal response for the<br/>query based on<br/>relevant context| E
-        
-        E -->|5. Combine query<br/>with system<br/>prompt| H
+        direction LR
+        E[User Query] -->|1. Embed query| F[Embedded Query]
+        F -->|2. Search similar chunks| D
+        D -->|3. Retrieve chunks| G[Similar chunks]
+        G -->|4. Combine with prompt| H[System Prompt + Context]
+        H -->|5. Send to LLM| I[LLM Response]
     end
+    
+    UL --> RL
     
     style UL fill:#e3f2fd,color:#000000
     style RL fill:#f3e5f5,color:#000000
