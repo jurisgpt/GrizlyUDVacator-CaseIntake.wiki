@@ -173,7 +173,7 @@ flowchart LR
     
     C --> E[Graph Response<br/>• Relationship-based<br/>• Entity connections<br/>• Knowledge graph reasoning]
     
-    D --> F[Response Combiner/Ranker<br/>• Combine both responses<br/>• Rank by confidence/relevance<br/>• Select best answer<br/>• Merge complementary info]
+    D --> F[Response Combiner/Ranker<br/>• Combine both responses<br/>• Rank by relevance<br/>• Select best answer<br/>• Merge info]
     E --> F
     
     F --> G[Final Hybrid Answer<br/>• Best of both approaches<br/>• Comprehensive legal reasoning<br/>• Enhanced accuracy]
