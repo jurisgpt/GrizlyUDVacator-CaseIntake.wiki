@@ -163,7 +163,7 @@ flowchart TB
 ## 3. Hybrid Approach
 
 ```mermaid
-flowchart TB
+flowchart LR
     A[User Question<br/>• Can tenant get relief after 2 years?<br/>• What if tenant wasn't properly served?<br/>• When does Manson override apply?] 
     
     A --> B[Vector DB RAG]
