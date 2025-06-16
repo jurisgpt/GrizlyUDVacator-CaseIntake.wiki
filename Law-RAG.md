@@ -75,7 +75,6 @@ flowchart TB
     subgraph RL [" RAG LAYER "]
         direction LR
         E[User Query] --> F[Embedded Query]
-        F -->| D
         D --> G[Similar chunks]
         G -->H[System Prompt + Context]
         H --> I[LLM Response]
