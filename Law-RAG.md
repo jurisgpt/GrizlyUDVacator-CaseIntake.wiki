@@ -65,7 +65,7 @@ Our choice of Vector DB for this law RAG is...
 
 ```mermaid
 flowchart TB
-    subgraph UL [" DOCUMENT UPLOAD LAYER "]
+    subgraph UL ["UPLOAD LAYER "]
         direction LR
         A[Documents] --> B[Text Chunks]
         B --> C[Embedded chunks]
@@ -75,6 +75,7 @@ flowchart TB
     subgraph RL [" RAG LAYER "]
         direction LR
         E[User Query] --> F[Embedded Query]
+        F -->|2. Search similar chunks| D
         D --> G[Similar chunks]
         G -->H[System Prompt + Context]
         H --> I[LLM Response]
