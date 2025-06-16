@@ -25,11 +25,43 @@ There are several choices of vector DB available such as...
 
 Our choice of Vector DB for this law RAG is... 
 
-# RAG Approach 
-
 ## 1. RAG using Vector DB
 
-*Content to be added*
+### Upload Process
+
+#### 1. Chunk text data → Document segments
+- **Example:** CCP Section 473(b) split into 3 chunks: definitions, procedural requirements, and time limits
+- Each legal document divided into logical sections or paragraphs
+- Chunk size optimized for context (typically 500-1000 tokens)
+
+#### 2. Embed chunks & add metadata
+- **Embeddings:** Convert text chunks to vector representations using embedding models (OpenAI, Sentence-BERT)
+- **Metadata:** Add rule numbers, document type, jurisdiction, dates, legal authority level
+- **Example metadata:** `{"rule": "CCP 473(b)", "type": "statute", "jurisdiction": "California", "authority": "high"}`
+
+#### 3. Store in vector database
+- Chunks stored with embeddings in vector DB (Pinecone, Weaviate, Chroma)
+- Metadata enables filtering and relevance scoring
+- Semantic similarity search capabilities enabled
+
+### RAG Process
+
+#### 1. User asks question
+- "Can tenant get relief after 2 years?"
+- "What if tenant wasn't properly served?"
+- "When does Manson override apply?"
+
+#### 2. Search vector database for relevant chunks
+- Query converted to embedding for semantic similarity search
+- Top-k most relevant chunks retrieved based on cosine similarity
+- Metadata filtering applied (e.g., only retrieve statute chunks)
+- Retrieved chunks provide context for the question
+
+#### 3. Pass chunks to LLM for reasoning and answer
+- Relevant chunks combined with user question in prompt
+- LLM analyzes legal context and applies reasoning
+- Returns complete answer with citations to source documents
+- May include confidence scores and chunk relevance rankings
 
 ## 2. Graphiti RAG
 
