@@ -74,11 +74,11 @@ flowchart TB
     
     subgraph RL [" RAG LAYER "]
         direction LR
-        E[User Query] -->|1. Embed query| F[Embedded Query]
+        E[User Query] --> F[Embedded Query]
         F -->|2. Search similar chunks| D
-        D -->|3. Retrieve chunks| G[Similar chunks]
-        G -->|4. Combine with prompt| H[System Prompt + Context]
-        H -->|5. Send to LLM| I[LLM Response]
+        D --> G[Similar chunks]
+        G -->H[System Prompt + Context]
+        H --> I[LLM Response]
     end
     
     UL --> RL
