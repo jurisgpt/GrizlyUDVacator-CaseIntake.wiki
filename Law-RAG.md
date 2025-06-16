@@ -60,26 +60,6 @@ Our choice of Vector DB for this law RAG is...
 - Full citation chain from Constitution → Statute → Case law
 - Procedural requirements and deadlines from flowchart logic
 
-```mermaid
-graph TD
-    A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
-    B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
-    
-    D[User Asks Question<br/>• "Can tenant get relief?"<br/>• Legal queries] --> E[Identify Relevant Nodes & Edges<br/>• Search knowledge graph<br/>• Find relevant entities & relationships]
-    E --> F[Pass to LLM for Reasoning & Final Answer<br/>• Retrieves context<br/>• Applies legal reasoning<br/>• Returns complete answer with citations]
-    
-    subgraph "UPLOAD LAYER"
-        A
-        B  
-        C
-    end
-    
-    subgraph "RAG LAYER"
-        D
-        E
-        F
-    end
-```\
 
 ## 3. Hybrid Approach
 
