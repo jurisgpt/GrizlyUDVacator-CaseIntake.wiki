@@ -20,13 +20,19 @@ Our choice of Vector DB for this law RAG is...
 - https://dify.ai/ 
 - Langflow 
 
-# Graphiti Legal RAG - Implementation Guide
+# RAG Approach - Implementation Guide
 
-## What are Episodes?
+## 1. RAG using Vector DB
+
+*Content to be added*
+
+## 2. Graphiti RAG
+
+### What are Episodes?
 
 Episodes are individual data ingestion events where each legal document becomes one episode in Graphiti.
 
-### Components
+#### Components
 
 **Nodes:** Legal entities extracted from episodes (CCP 473(b), Manson case, tenant, 180 days, reasonable neglect)
 
@@ -34,36 +40,40 @@ Episodes are individual data ingestion events where each legal document becomes 
 
 **Creation:** Episodes are processed by LLM to automatically extract entities (nodes) and identify relationships (edges) that form the knowledge graph.
 
-## Upload Process
+### Upload Process
 
-### 1. Put text data → Episodes
+#### 1. Put text data → Episodes
 - **Example:** CCP Section 473(b) full statute text becomes Episode 1
 - Each legal document becomes one episode in Graphiti
 
-### 2. Auto-extract entities & relationships
+#### 2. Auto-extract entities & relationships
 - **Entities:** CCP 473(b), Manson case, tenant, landlord, 180 days, reasonable neglect, due process violation
 - **Relationships:** Manson case interprets CCP 473(b), Due Process requires proper notice, improper service leads to relief
 
-### 3. Store in Graphiti knowledge graph
+#### 3. Store in Graphiti knowledge graph
 - Legal authorities become connected nodes
 - Citations and interpretations become edges
 - Flowchart decision logic preserved as graph pathways
 
-## RAG Process
+### RAG Process
 
-### 1. User asks question
+#### 1. User asks question
 - "Can tenant get relief after 2 years?"
 - "What if tenant wasn't properly served?"
 - "When does Manson override apply?"
 
-### 2. Search the connected graph
+#### 2. Search the connected graph
 - Finds relevant nodes and edges
 - Retrieved episodes are passed to LLM for reasoning
 
-### 3. Return complete legal reasoning
+#### 3. Return complete legal reasoning
 - Direct answer with supporting authorities
 - Full citation chain from Constitution → Statute → Case law
 - Procedural requirements and deadlines from flowchart logic
+
+## 3. Hybrid Approach
+
+*Content to be added*
 
 
 # Dependencies
