@@ -63,6 +63,40 @@ Our choice of Vector DB for this law RAG is...
 - Returns complete answer with citations to source documents
 - May include confidence scores and chunk relevance rankings
 
+```mermaid
+flowchart TB
+    subgraph UL [" DOCUMENT UPLOAD LAYER "]
+        direction LR
+        A[Documents] -->|1. Text extraction and chunking| B[Text Chunks]
+        B -->|2. Embedding model<br/>Conversion to numerical embeddings| C[Embedded chunks]
+        C -->|3. Storing embedded chunks<br/>along with metadata| D[Vector Store]
+    end
+    
+    subgraph RL [" RAG LAYER "]
+        direction TB
+        E[User] -->|Query| F[Embedding model<br/>Embedded Query]
+        F -->|Finding similar chunks<br/>based on embeddings| D
+        D -->|3. Retrieve Similar chunks| G[Similar chunks]
+        G -->|4. Combine with<br/>system prompt| H[System Prompt<br/>Instructions on<br/>how to answer]
+        H -->|6. System Prompt +<br/>Similar chunks Relevant context<br/>+ Query| I[LLM]
+        I -->|7. Ideal response for the<br/>query based on<br/>relevant context| E
+        
+        E -->|5. Combine query<br/>with system<br/>prompt| H
+    end
+    
+    style UL fill:#e3f2fd,color:#000000
+    style RL fill:#f3e5f5,color:#000000
+    style A fill:#bbdefb,color:#000000
+    style B fill:#bbdefb,color:#000000
+    style C fill:#bbdefb,color:#000000
+    style D fill:#90caf9,color:#000000
+    style E fill:#e1bee7,color:#000000
+    style F fill:#e1bee7,color:#000000
+    style G fill:#e1bee7,color:#000000
+    style H fill:#e1bee7,color:#000000
+    style I fill:#ce93d8,color:#000000
+```
+
 ## 2. Graphiti RAG
 
 #### Important Components
