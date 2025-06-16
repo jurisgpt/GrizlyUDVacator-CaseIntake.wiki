@@ -60,6 +60,7 @@ Our choice of Vector DB for this law RAG is...
 - Full citation chain from Constitution → Statute → Case law
 - Procedural requirements and deadlines from flowchart logic
 
+```mermaid
 graph TD
     A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
     B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
@@ -87,6 +88,7 @@ graph TD
     style D fill:#e1bee7
     style E fill:#e1bee7
     style F fill:#e1bee7
+```
 
 
 ## 3. Hybrid Approach
