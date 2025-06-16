@@ -176,7 +176,7 @@ flowchart LR
     D --> F[Response Combiner/Ranker<br/>• Combine both responses<br/>• Rank by relevance<br/>• Select best answer<br/>• Merge info]
     E --> F
     
-    F --> G[Final Hybrid Answer<br/>• Best of both approaches<br/>• Comprehensive legal reasoning<br/>• Enhanced accuracy]
+    F --> G[Final Hybrid Answer<br/>• Best of both approaches<br/>• Comprehensive legal reasoning]
     
     style A fill:#fff3e0,color:#000000
     style B fill:#e3f2fd,color:#000000
