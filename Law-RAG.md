@@ -190,6 +190,8 @@ flowchart LR
     style G fill:#fff9c4,color:#000000
 ```
 
+# Which agentic framework to use and why? 
+
 # What if we store our data in a MongoDB as well in addition to vector DB ? 
 
 # Graph DB
