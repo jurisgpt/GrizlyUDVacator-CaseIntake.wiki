@@ -65,19 +65,19 @@ Our choice of Vector DB for this law RAG is...
 
 ```mermaid
 flowchart TB
-    subgraph UL ["UPLOAD LAYER "]
+    subgraph UL [" DOCUMENT UPLOAD LAYER "]
         direction LR
         A[Documents] --> B[Text Chunks]
         B --> C[Embedded chunks]
-        C -->D[Vector Store]
+        C --> D[Vector Store]
     end
     
     subgraph RL [" RAG LAYER "]
         direction LR
         E[User Query] --> F[Embedded Query]
-        F -->|| D
+        F --> D
         D --> G[Similar chunks]
-        G -->H[System Prompt + Context]
+        G --> H[System Prompt + Context]
         H --> I[LLM Response]
     end
     
