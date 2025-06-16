@@ -28,11 +28,9 @@ Our choice of Vector DB for this law RAG is...
 
 ## 2. Graphiti RAG
 
-### What are Episodes?
+#### Important Components
 
-Episodes are individual data ingestion events where each legal document becomes one episode in Graphiti.
-
-#### Components
+**Episodes:** Episodes are individual data ingestion events where each legal document becomes one episode in Graphiti.
 
 **Nodes:** Legal entities extracted from episodes (CCP 473(b), Manson case, tenant, 180 days, reasonable neglect)
 
