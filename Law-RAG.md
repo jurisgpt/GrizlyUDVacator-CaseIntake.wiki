@@ -3,7 +3,7 @@
 # What is the data set ? 
 - California laws and case laws related to vacating default judgement ( UD) and some actual cases for reference- 
    
-   Manson, Iver & York v. Black (2009)  -> https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=473
+   Manson, Iver & York v. Black (2009)  -> https://caselaw.findlaw.com/court/ca-court-of-appeal/1058737.html
 
    Peralta v. Heights Med. Ctr. (1988) -> https://caselaw.findlaw.com/court/us-supreme-court/485/80.html
 
