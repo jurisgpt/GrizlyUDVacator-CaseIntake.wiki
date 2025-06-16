@@ -64,24 +64,17 @@ Our choice of Vector DB for this law RAG is...
 - May include confidence scores and chunk relevance rankings
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph UL [" DOCUMENT UPLOAD LAYER "]
-        direction LR
-        A[Documents] --> B[Text Chunks]
-        B --> C[Embedded chunks]
-        C --> D[Vector Store]
+        A[Documents] --> B[Text Chunks] --> C[Embedded chunks] --> D[Vector Store]
     end
     
     subgraph RL [" RAG LAYER "]
-        direction LR
-        E[User Query] --> F[Embedded Query]
-        F --> D
-        D --> G[Similar chunks]
-        G --> H[System Prompt + Context]
-        H --> I[LLM Response]
+        E[User Query] --> F[Embedded Query] --> G[Similar chunks] --> H[System Prompt + Context] --> I[LLM Response]
     end
     
-    UL --> RL
+    F -.-> D
+    D -.-> G
     
     style UL fill:#e3f2fd,color:#000000
     style RL fill:#f3e5f5,color:#000000
