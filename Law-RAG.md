@@ -1,7 +1,21 @@
 ## Working page to design a simple, light weight RAG
 
 # What is the data set ? 
-- California laws and case laws related to vacating default judgement ( UD) 
+- California laws and case laws related to vacating default judgement ( UD) and some actual cases for reference- 
+   
+   Manson, Iver & York v. Black (2009)  -> https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=473
+
+   Peralta v. Heights Med. Ctr. (1988) -> https://caselaw.findlaw.com/court/us-supreme-court/485/80.html
+
+   Anastos v. Lee (2004) -> https://caselaw.findlaw.com/court/ca-court-of-appeal/1259215.html
+
+   CCP § 473(b) -> https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=473
+
+   CCP § 473.5 -> https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=473.5
+
+   CCP § 415.20 -> [https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=415.20\]
+
+   Due process clause – U.S. Const. Amend. XIV -> https://constitution.congress.gov/browse/essay/amdt14-S1-3/ALDE_00013743/
 
 # What is the choice of vector DB ? 
 
