@@ -60,40 +60,26 @@ Our choice of Vector DB for this law RAG is...
 - Full citation chain from Constitution → Statute → Case law
 - Procedural requirements and deadlines from flowchart logic
 
-┌─────────────────────────────────────────────────────────────────┐
-│                          UPLOAD LAYER                          │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  Raw Text    →    Convert to    →    Nodes, Entities,          │
-│              │     Episodes     │     Relationships             │
-│              │                  │                               │
-│  • Legal     │  • Process with  │  • Entities extracted        │
-│    Documents │    LLM          │  • Relationships identified   │
-│  • Statutes  │  • Extract       │  • Stored in Neo4j           │
-│  • Case Law  │    semantic      │    knowledge graph           │
-│              │    information   │                               │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────────────┐
-│                           RAG LAYER                            │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  User Asks    →    Identify     →    Pass to LLM              │
-│  Question     │    Relevant     │    for Reasoning             │
-│               │    Nodes &      │    & Final Answer            │
-│               │    Edges        │                              │
-│  • "Can       │                 │  • Retrieves context         │
-│    tenant     │  • Search       │  • Applies legal reasoning   │
-│    get        │    knowledge    │  • Returns complete answer   │
-│    relief?"   │    graph        │    with citations            │
-│               │  • Find         │                              │
-│               │    relevant     │                              │
-│               │    entities &   │                              │
-│               │    relationships│                              │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+graph TD
+    A[Raw Text<br/>• Legal Documents<br/>• Statutes<br/>• Case Law] --> B[Convert to Episodes<br/>• Process with LLM<br/>• Extract semantic information]
+    B --> C[Nodes, Entities, Relationships<br/>• Entities extracted<br/>• Relationships identified<br/>• Stored in Neo4j knowledge graph]
+    
+    D[User Asks Question<br/>• "Can tenant get relief?"<br/>• Legal queries] --> E[Identify Relevant Nodes & Edges<br/>• Search knowledge graph<br/>• Find relevant entities & relationships]
+    E --> F[Pass to LLM for Reasoning & Final Answer<br/>• Retrieves context<br/>• Applies legal reasoning<br/>• Returns complete answer with citations]
+    
+    subgraph "UPLOAD LAYER"
+        A
+        B  
+        C
+    end
+    
+    subgraph "RAG LAYER"
+        D
+        E
+        F
+    end
+```\
 
 ## 3. Hybrid Approach
 
